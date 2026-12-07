@@ -4,6 +4,22 @@ An Android app for browsing Indian tiffin kitchens and unlocking their full week
 menus with a 24-hour trial. Built with Kotlin, Jetpack Compose, Navigation Compose,
 Preferences DataStore, and Kotlinx Serialization.
 
+## What I cut and why
+
+- **Real billing.** There is no payment SDK. The ₹1 purchase is simulated, persisted in
+  DataStore, and treated as the source of truth. A real integration needs a backend,
+  receipt validation, and restore-purchase handling — all outside this scope.
+- **Backend and remote catalog.** The 12 kitchens are a bundled JSON asset. The empty and
+  error states are wired and retryable, but only occur if the asset is missing or
+  malformed. I did not add a debug switch to fake failures.
+- **Subscription lifecycle.** There is no renew, cancel, refund, or expiry reminder. The
+  stored activation timestamp is enough to model the trial-to-paid transition.
+- **Search, filters, photos, and maps.** Cut so the three-screen flow could be finished
+  and verified rather than half-built.
+- **UI automation.** Unit tests cover subscription transitions and JSON parsing. The
+  third-launch and force-stop flows were verified by build and code inspection, not an
+  instrumentation test; no emulator was available in this environment.
+
 ## Features
 
 - **Kitchen catalog** — 12 Indian tiffin kitchens bundled in `app/src/main/assets/kitchens.json`.
@@ -14,6 +30,17 @@ Preferences DataStore, and Kotlinx Serialization.
 - **Launch-aware paywall** — free users are routed to the paywall on their third app launch.
 - **Analytics** — `kitchen_list_viewed`, `kitchen_selected`, `paywall_viewed`, and
   `trial_purchase_completed` are logged to Logcat under the `TiffinAnalytics` tag.
+
+## Analytics: the four moments
+
+I instrumented the browse-to-purchase funnel rather than screen-level noise.
+
+| Moment | Event | Why it matters |
+| --- | --- | --- |
+| The list is shown | `kitchen_list_viewed` | Top of the funnel; tells us how many sessions reach the catalog. |
+| A kitchen is opened | `kitchen_selected` | Intent signal; which kitchens actually earn a tap. |
+| The paywall is shown | `paywall_viewed` | Offer exposure, whether auto-opened or triggered by Subscribe. |
+| The purchase is persisted | `trial_purchase_completed` | Conversion; fired only after DataStore confirms the write. |
 
 ## Subscription rules
 
