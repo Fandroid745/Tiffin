@@ -101,3 +101,163 @@ The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 | `has_purchased_trial` | `Boolean` | Whether the ₹1 trial was purchased |
 | `purchase_timestamp` | `Long` | Time of purchase (epoch millis) |
 | `activation_timestamp` | `Long` | `purchase_timestamp + 24h` (epoch millis) |
+
+## Task 2 — review of the list-screen snippet
+
+The starting point:
+
+```kotlin
+@Composable
+fun KitchenList(vm: KitchenViewModel) {
+    var items = mutableListOf<Kitchen>()
+    LaunchedEffect(items) {
+        val res = URL(BASE + "?key=" + "sk_live_9f2c41ab").readText()
+        items.addAll(parse(res))
+    }
+    LazyColumn { items(items) { KitchenRow(it) } }
+}
+```
+
+Four separate problems:
+
+### 1. A live secret key is shipped in the client
+
+`sk_live_9f2c41ab` is a Stripe secret key embedded in the APK and sent in a URL.
+**What breaks:** anyone can unzip the APK, extract the key, and run up charges on our
+account; URLs also end up in logs and proxies. This is the one that gets us a bill.
+Rotate the key first, then move it to a backend.
+
+### 2. The network call runs on the main thread
+
+`URL.readText()` inside `LaunchedEffect` executes on Android's main dispatcher.
+**What breaks:** `NetworkOnMainThreadException` on a strict build, or a frozen UI and an
+ANR on a slow connection. This is the one-star review.
+
+### 3. `mutableListOf` is not Compose state
+
+Mutating a plain list does not trigger recomposition, and the list is re-created every
+time the composable runs. **What breaks:** the screen can stay blank after a successful
+fetch, and results are lost on the next recomposition.
+
+### 4. The effect is keyed on a value it mutates, with no failure state
+
+`LaunchedEffect(items)` restarts when its key changes, and the effect changes `items`;
+because the list is rebuilt on each composition, unrelated recompositions cancel and
+restart the fetch. **What breaks:** duplicate or looping requests, and — with no
+`try/catch`, loading, empty, or error state — a blank screen with no retry when one
+request fails. The unused `vm` also means the UI does I/O that belongs in the ViewModel.
+
+### Corrected version
+
+```kotlin
+sealed interface KitchenUiState {
+    data object Loading : KitchenUiState
+    data object Empty : KitchenUiState
+    data class Success(val kitchens: List<Kitchen>) : KitchenUiState
+    data class Error(val message: String) : KitchenUiState
+}
+
+@Composable
+fun KitchenList(
+    vm: KitchenViewModel,
+    onKitchenClick: (Kitchen) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val state by vm.uiState.collectAsStateWithLifecycle()
+
+    when (val current = state) {
+        KitchenUiState.Loading -> Box(
+            modifier = modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center,
+        ) {
+            CircularProgressIndicator()
+        }
+
+        KitchenUiState.Empty -> EmptyStateView(
+            onRetry = vm::loadKitchens,
+            modifier = modifier,
+        )
+
+        is KitchenUiState.Error -> ErrorStateView(
+            message = current.message,
+            onRetry = vm::loadKitchens,
+            modifier = modifier,
+        )
+
+        is KitchenUiState.Success -> LazyColumn(
+            modifier = modifier.fillMaxSize(),
+        ) {
+            items(
+                items = current.kitchens,
+                key = { kitchen -> kitchen.id },
+            ) { kitchen ->
+                KitchenRow(
+                    kitchen = kitchen,
+                    onClick = { onKitchenClick(kitchen) },
+                )
+            }
+        }
+    }
+}
+
+class KitchenViewModel(
+    private val repository: KitchenRepository,
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow<KitchenUiState>(KitchenUiState.Loading)
+    val uiState: StateFlow<KitchenUiState> = _uiState.asStateFlow()
+
+    init {
+        loadKitchens()
+    }
+
+    fun loadKitchens() {
+        viewModelScope.launch {
+            _uiState.value = KitchenUiState.Loading
+            _uiState.value = repository.getKitchens().fold(
+                onSuccess = { kitchens ->
+                    if (kitchens.isEmpty()) KitchenUiState.Empty
+                    else KitchenUiState.Success(kitchens)
+                },
+                onFailure = { error ->
+                    KitchenUiState.Error(error.message ?: "Couldn't load kitchens")
+                },
+            )
+        }
+    }
+}
+
+class KitchenRepository(private val api: KitchenApi) {
+
+    suspend fun getKitchens(): Result<List<Kitchen>> = withContext(Dispatchers.IO) {
+        try {
+            Result.success(api.getKitchens())
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+}
+
+// The app calls our backend. The backend holds the sk_live key.
+interface KitchenApi {
+    @GET("kitchens")
+    suspend fun getKitchens(): List<Kitchen>
+}
+```
+
+What changed:
+
+- No secret in the client. The key lives on the server, and the app never constructs a
+  billing URL.
+- All I/O runs on `Dispatchers.IO`; failures become `KitchenUiState.Error` instead of
+  escaping the coroutine.
+- The list is exposed as `StateFlow` and rendered with `collectAsStateWithLifecycle`, so
+  a successful fetch recomposes and empty/error states are real.
+- Loading happens once in the ViewModel's `init`; there is no effect keyed on the list,
+  so recomposition cannot restart the request.
+- The screen uses `vm`, and the list has stable keys for item identity.
+
+In Tiffin itself the catalog is a bundled asset, so the repository reads
+`assets/kitchens.json` on `Dispatchers.IO` and there is no API key at all.
