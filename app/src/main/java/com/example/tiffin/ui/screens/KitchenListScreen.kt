@@ -85,7 +85,7 @@ fun KitchenListScreen(
                 }
                 is KitchenUiState.Error -> {
                     ErrorStateView(
-                        message = state.message ?: stringResource(R.string.error_state_message),
+                        message = stringResource(R.string.error_state_message),
                         onRetry = { kitchenViewModel.loadKitchens() },
                         modifier = Modifier.align(Alignment.Center)
                     )

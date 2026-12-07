@@ -1,5 +1,6 @@
 package com.example.tiffin.viewmodel
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -14,7 +15,7 @@ sealed interface KitchenUiState {
     data object Loading : KitchenUiState
     data class Success(val kitchens: List<Kitchen>) : KitchenUiState
     data object Empty : KitchenUiState
-    data class Error(val message: String?) : KitchenUiState
+    data object Error : KitchenUiState
 }
 
 class KitchenViewModel(
@@ -41,10 +42,15 @@ class KitchenViewModel(
                     }
                 },
                 onFailure = { error ->
-                    _uiState.value = KitchenUiState.Error(error.localizedMessage)
+                    Log.e(TAG, "Failed to load kitchen catalog", error)
+                    _uiState.value = KitchenUiState.Error
                 }
             )
         }
+    }
+
+    companion object {
+        private const val TAG = "KitchenViewModel"
     }
 
     class Factory(private val repository: KitchenRepository) : ViewModelProvider.Factory {
