@@ -1,5 +1,6 @@
 package com.example.tiffin.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,7 +31,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -41,6 +45,7 @@ import com.example.tiffin.R
 import com.example.tiffin.data.model.Kitchen
 import com.example.tiffin.data.model.WeeklyMenu
 import com.example.tiffin.ui.components.VegNonVegBadge
+import com.example.tiffin.ui.components.imageRes
 import com.example.tiffin.viewmodel.SubscriptionViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -112,6 +117,19 @@ fun KitchenDetailScreen(
                 )
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
+                    kitchen.imageRes()?.let { imageRes ->
+                        Image(
+                            painter = painterResource(imageRes),
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(200.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                    }
+
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
