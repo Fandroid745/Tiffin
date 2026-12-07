@@ -43,9 +43,11 @@ fun AppNavigation(
     // Flag to ensure auto-redirect to paywall on 3rd launch happens only once per launch
     var hasAutoRedirectedOnThirdLaunch by rememberSaveable { mutableStateOf(false) }
 
-    LaunchedEffect(subscriptionState) {
+    val sessionLaunchCount by subscriptionViewModel.sessionLaunchCount.collectAsStateWithLifecycle()
+
+    LaunchedEffect(subscriptionState, sessionLaunchCount) {
         val currentState = subscriptionState
-        if (currentState is SubscriptionState.Free && currentState.launchCount == 3 && !hasAutoRedirectedOnThirdLaunch) {
+        if (currentState is SubscriptionState.Free && sessionLaunchCount == 3 && !hasAutoRedirectedOnThirdLaunch) {
             hasAutoRedirectedOnThirdLaunch = true
             navController.navigate(AppDestinations.PAYWALL)
         }

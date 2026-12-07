@@ -8,8 +8,10 @@ import com.example.tiffin.data.local.DataStoreManager
 import com.example.tiffin.data.local.SubscriptionInfo
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
@@ -20,6 +22,11 @@ import java.util.Locale
 
 sealed interface SubscriptionState {
     val isPaidUser: Boolean
+
+    /** Persisted subscription state has not been read yet. */
+    data object Loading : SubscriptionState {
+        override val isPaidUser: Boolean = false
+    }
 
     data class Free(val launchCount: Int) : SubscriptionState {
         override val isPaidUser: Boolean = false
@@ -48,6 +55,9 @@ class SubscriptionViewModel(
 
     private var hasIncrementedLaunchInSession = false
 
+    private val _sessionLaunchCount = MutableStateFlow<Int?>(null)
+    val sessionLaunchCount: StateFlow<Int?> = _sessionLaunchCount.asStateFlow()
+
     /**
      * Emits the current time immediately and then once per [STATE_REFRESH_INTERVAL_MS]
      * so trial expiry is reflected without waiting for the next app resume.
@@ -68,14 +78,14 @@ class SubscriptionViewModel(
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
-        initialValue = SubscriptionState.Free(0)
+        initialValue = SubscriptionState.Loading
     )
 
     fun incrementLaunchCountIfNeeded() {
         if (!hasIncrementedLaunchInSession) {
             hasIncrementedLaunchInSession = true
             viewModelScope.launch {
-                dataStoreManager.incrementLaunchCount()
+                _sessionLaunchCount.value = dataStoreManager.incrementLaunchCount()
             }
         }
     }
