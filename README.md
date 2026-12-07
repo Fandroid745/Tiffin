@@ -17,8 +17,8 @@ Preferences DataStore, and Kotlinx Serialization.
 - **Search, filters, photos, and maps.** Cut so the three-screen flow could be finished
   and verified rather than half-built.
 - **UI automation.** Unit tests cover subscription transitions and JSON parsing. The
-  third-launch and force-stop flows were verified by build and code inspection, not an
-  instrumentation test; no emulator was available in this environment.
+  three-launch, purchase, rotation, force-stop, empty, and error flows were verified
+  manually on a physical device; there is no instrumentation test suite for them.
 
 ## Features
 
