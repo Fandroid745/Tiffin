@@ -1,0 +1,218 @@
+[
+  {
+    "id": "k1",
+    "name": "Maa Ki Rasoi",
+    "cuisine": "North Indian",
+    "pricePerTiffin": 120,
+    "isVeg": true,
+    "rating": 4.8,
+    "description": "Authentic home-cooked North Indian thali with ghee roti, dal tadka, and seasonal veggies.",
+    "weeklyMenu": {
+      "monday": "Paneer Butter Masala, Yellow Dal, 4 Phulkas, Rice, Salad",
+      "tuesday": "Aloo Gobi, Chana Dal, 4 Phulkas, Jeera Rice, Curd",
+      "wednesday": "Rajma Masala, Steamed Rice, 4 Phulkas, Boondi Raita, Pickle",
+      "thursday": "Mix Veg Curry, Dal Makhani, 4 Phulkas, Rice, Kheer",
+      "friday": "Kadhi Pakoda, Steam Rice, 4 Phulkas, Aloo Fry, Salad",
+      "saturday": "Chole Masala, 4 Puri, Jeera Rice, Cucumber Raita, Sweet",
+      "sunday": "Special Shahi Paneer, Dal Tadka, 4 Butter Roti, Veg Pulao, Gulab Jamun"
+    }
+  },
+  {
+    "id": "k2",
+    "name": "Shree Gujarati Thali",
+    "cuisine": "Gujarati",
+    "pricePerTiffin": 110,
+    "isVeg": true,
+    "rating": 4.7,
+    "description": "Traditional sweet-and-savoury Kathiyawadi & Gujarati thali with soft rotlis.",
+    "weeklyMenu": {
+      "monday": "Sev Tameta Bhaji, Khati Meethi Dal, 5 Rotli, Rice, Chaas",
+      "tuesday": "Ringan Bharta, Mag Nu Shak, 5 Rotli, Khichdi, Kadhi",
+      "wednesday": "Undhiyu (Seasonal) / Aloo Rasila, Tuver Dal, 5 Rotli, Rice, Sukhdi",
+      "thursday": "Bhindinu Shak, Dal Fry, 5 Rotli, Steamed Rice, Butter Milk",
+      "friday": "Batata Rasila, Meethi Kadhi, 5 Rotli, Veg Khichdi, Papad",
+      "saturday": "Mix Kathol, Khati Dal, 5 Rotli, Steamed Rice, Shrikhand",
+      "sunday": "Special Gujarati Thali: Dhokla, Paneer Batata, Dal, 5 Puri, Basundi"
+    }
+  },
+  {
+    "id": "k3",
+    "name": "Punjabi Tadka Kitchen",
+    "cuisine": "Punjabi",
+    "pricePerTiffin": 150,
+    "isVeg": false,
+    "rating": 4.9,
+    "description": "Rich Punjabi flavours with butter-loaded tiffins and special weekend non-veg delights.",
+    "weeklyMenu": {
+      "monday": "Butter Chicken / Shahi Paneer, Dal Makhani, 3 Butter Naan, Rice",
+      "tuesday": "Aloo Matar, Rajma, 4 Phulkas, Jeera Rice, Salad",
+      "wednesday": "Chicken Curry / Kadhai Paneer, Yellow Dal, 4 Phulkas, Rice",
+      "thursday": "Bhindi Masala, Dal Tadka, 4 Phulkas, Steamed Rice, Curd",
+      "friday": "Egg Curry / Malai Kofta, Dal Makhani, 4 Phulkas, Rice",
+      "saturday": "Amritsari Chole, 4 Bhature, Pulao, Boondi Raita",
+      "sunday": "Special Mutton Curry / Paneer Tikka Masala, Jeera Rice, 4 Butter Roti, Phirni"
+    }
+  },
+  {
+    "id": "k4",
+    "name": "Annapurna South Tiffin",
+    "cuisine": "South Indian",
+    "pricePerTiffin": 100,
+    "isVeg": true,
+    "rating": 4.6,
+    "description": "Traditional South Indian meals with aromatic Sambhar, Rasam, and freshly made Poriyal.",
+    "weeklyMenu": {
+      "monday": "Drumstick Sambhar, Tomato Rasam, Potato Poriyal, Boiled Rice, Appalam",
+      "tuesday": "Vathal Kuzhambu, Pepper Rasam, Cabbage Poriyal, Steamed Rice, Curd",
+      "wednesday": "Spinach Kootu, Mysuru Rasam, Beans Carrot Fry, Rice, Butter Milk",
+      "thursday": "Arachuvitta Sambhar, Garlic Rasam, Yam Poriyal, Steamed Rice, Papad",
+      "friday": "Lemon Rice / Curd Rice special, Veg Kurma, Appalam, Pickle",
+      "saturday": "Bisi Bele Bath, Potato Chips, Curd Rice, Pickle, Sweet Pongal",
+      "sunday": "Special Meals: Aviyal, Sambhar, Rasam, Medu Vada, Rice, Payasam"
+    }
+  },
+  {
+    "id": "k5",
+    "name": "Swad Maharashtrian Rasoi",
+    "cuisine": "Maharashtrian",
+    "pricePerTiffin": 130,
+    "isVeg": true,
+    "rating": 4.7,
+    "description": "Authentic Konkani & Desh style home food with Chapati, Bhakri, and Kothimbir Vadi.",
+    "weeklyMenu": {
+      "monday": "Shev Bhaji, Katachi Amti, 4 Chapati, Indrayani Rice, Koshimbir",
+      "tuesday": "Pithla, Bhakri, Varan Bhaat, Thecha, Onion",
+      "wednesday": "Bhendichi Bhaji, Amti, 4 Chapati, Steamed Rice, Solkadhi",
+      "thursday": "Aloo Rasrasit, Dal Tadka, 4 Chapati, Jeera Rice, Taak",
+      "friday": "Usal (Matki), Varan Bhaat, 4 Chapati, Papad, Pickle",
+      "saturday": "Masale Bhaat, Katachi Amti, Kothimbir Vadi, Solkadhi",
+      "sunday": "Special Puran Poli Meal: 2 Puran Poli, Katachi Amti, Batata Bhaji, Bhaat"
+    }
+  },
+  {
+    "id": "k6",
+    "name": "Bong Flavours Tiffin",
+    "cuisine": "Bengali",
+    "pricePerTiffin": 160,
+    "isVeg": false,
+    "rating": 4.8,
+    "description": "Comforting Bengali homely meals featuring Fish Curry, Mustard Chicken, and Cholar Dal.",
+    "weeklyMenu": {
+      "monday": "Rui Macher Jhol / Dhokar Dalna, Tok Dal, Steamed Rice, Aloo Bhaja",
+      "tuesday": "Aloo Posto, Cholar Dal, 4 Luchi / Rice, Begun Bhaja",
+      "wednesday": "Chicken Kosha / Paneer Butter Masala, Musur Dal, Steamed Rice, Salad",
+      "thursday": "Echorer Dalna (Jackfruit), Yellow Dal, Rice, Jhuri Aloo Bhaja",
+      "friday": "Katla Kalia / Shahi Chanar Dalna, Tomato Chutney, Steamed Rice",
+      "saturday": "Kolkata Veg Biryani / Egg Biryani, Raita, Salad, Sweet",
+      "sunday": "Special Mutton Jhol / Chanar Kalia, Gobindobhog Rice, Payesh"
+    }
+  },
+  {
+    "id": "k7",
+    "name": "Rajasthani Royal Thali",
+    "cuisine": "Rajasthani",
+    "pricePerTiffin": 140,
+    "isVeg": true,
+    "rating": 4.9,
+    "description": "Pure ghee Rajasthani tiffins with Gatte ki Sabzi, Ker Sangri, and Churma.",
+    "weeklyMenu": {
+      "monday": "Gatte Ki Sabzi, Yellow Dal, 4 Desi Ghee Roti, Steamed Rice, Pickle",
+      "tuesday": "Papad Ki Sabzi, Panchmel Dal, 4 Roti, Bajra Khichdi, Butter",
+      "wednesday": "Sev Tamatar, Dal Tadka, 4 Desi Ghee Roti, Jeera Rice, Chaas",
+      "thursday": "Ker Sangri (Special), Mong Dal, 4 Roti, Rice, Churma",
+      "friday": "Aloo Pyaj Bharta, Kadi Pakoda, 4 Desi Ghee Roti, Rice",
+      "saturday": "Dal Baati Churma Special (3 Baati, Panchmel Dal, Churma, Garlic Chutney)",
+      "sunday": "Shahi Malai Gatte, Dal Fry, 4 Butter Roti, Veg Pulao, Moong Dal Halwa"
+    }
+  },
+  {
+    "id": "k8",
+    "name": "Fitness Bowl Healthy Tiffins",
+    "cuisine": "Healthy & Salad",
+    "pricePerTiffin": 180,
+    "isVeg": true,
+    "rating": 4.5,
+    "description": "Nutritious low-oil, high-protein tiffins packed with sprouts, quinoa, and brown rice.",
+    "weeklyMenu": {
+      "monday": "Grilled Paneer Salad, Brown Rice, Sprouts Curry, 2 Multigrain Roti",
+      "tuesday": "Quinoa Veg Bowl, Dal Palak, 2 Multigrain Roti, Cucumber Salad",
+      "wednesday": "High-Protein Chana Salad, Yellow Dal, Brown Rice, Steamed Veggies",
+      "thursday": "Tofu Stir Fry, Oats Khichdi, 2 Multigrain Roti, Mint Raita",
+      "friday": "Soybean Masala, Dal Tadka, Brown Rice, 2 Multigrain Roti, Salad",
+      "saturday": "Nutri-Meal Bowl: Paneer Tikka, Quinoa Pulao, Roasted Fox Nuts",
+      "sunday": "Special Diet Meal: Avocado Sprouts Salad, Dal Makhani (Healthy), Fruit Bowl"
+    }
+  },
+  {
+    "id": "k9",
+    "name": "Chettinad Spice Tiffin",
+    "cuisine": "Chettinad",
+    "pricePerTiffin": 170,
+    "isVeg": false,
+    "rating": 4.8,
+    "description": "Bold and fiery Chettinad spices in authentic non-veg & veg curry tiffins.",
+    "weeklyMenu": {
+      "monday": "Chettinad Chicken Masala / Ennai Kathirikai, Sambhar, Rice, 3 Parotta",
+      "tuesday": "Egg Thokku / Mushroom Masala, Pepper Rasam, Steamed Rice, Poriyal",
+      "wednesday": "Fish Curry / Veg Kurma, Tomato Rasam, Rice, Appalam",
+      "thursday": "Chettinad Veg Potato Curry, Dal Tadka, 4 Chapati, Rice, Curd",
+      "friday": "Mutton Chukka (Dry) / Paneer Pepper Fry, Sambhar, Steamed Rice",
+      "saturday": "Chettinad Chicken Biryani / Veg Mushroom Biryani, Onion Raita, Salna",
+      "sunday": "Special Feast: Crab Masala / Veg Special, Rasam, Parotta, Payasam"
+    }
+  },
+  {
+    "id": "k10",
+    "name": "Homely Kitchen Express",
+    "cuisine": "Simple Home Style",
+    "pricePerTiffin": 90,
+    "isVeg": true,
+    "rating": 4.4,
+    "description": "Simple, light, everyday home food with minimal oil and comforting taste.",
+    "weeklyMenu": {
+      "monday": "Aloo Jeera, Moong Dal, 4 Phulkas, Rice, Salad",
+      "tuesday": "Lauki Chana Dal, Yellow Dal, 4 Phulkas, Rice, Pickle",
+      "wednesday": "Mix Veg, Dal Tadka, 4 Phulkas, Steamed Rice, Curd",
+      "thursday": "Torai Sabzi, Toor Dal, 4 Phulkas, Rice, Salad",
+      "friday": "Kala Chana Dry, Kadhi, 4 Phulkas, Rice",
+      "saturday": "Aloo Matar, Yellow Dal, 4 Phulkas, Jeera Rice, Boondi Raita",
+      "sunday": "Special Paneer Pyaj, Dal Makhani, 4 Butter Roti, Rice, Kheer"
+    }
+  },
+  {
+    "id": "k11",
+    "name": "Hyderabadi Zaiqa Tiffin",
+    "cuisine": "Hyderabadi",
+    "pricePerTiffin": 160,
+    "isVeg": false,
+    "rating": 4.9,
+    "description": "Authentic Hyderabadi Dum Biryani and rich Nawabi gravies served daily.",
+    "weeklyMenu": {
+      "monday": "Hyderabadi Chicken Curry / Bagara Baingan, Khatti Dal, Rice, 3 Roti",
+      "tuesday": "Mirchi Ka Salan, Yellow Dal, 4 Roti, Steamed Rice, Curd",
+      "wednesday": "Egg Masala / Paneer Nawabi, Dal Tadka, 4 Roti, Bagara Rice",
+      "thursday": "Aloo Gobi Kurma, Khatti Dal, 4 Roti, Steamed Rice, Salad",
+      "friday": "Hyderabadi Chicken Dum Biryani / Veg Dum Biryani, Mirchi Salan, Raita",
+      "saturday": "Tala Hua Gosht / Paneer 65, Khatti Dal, Bagara Rice, 3 Roti",
+      "sunday": "Special Mutton Dalcha / Paneer Butter Masala, Zeera Rice, Double Ka Meetha"
+    }
+  },
+  {
+    "id": "k12",
+    "name": "Sattvik Pure Jain Tiffin",
+    "cuisine": "Jain Special",
+    "pricePerTiffin": 125,
+    "isVeg": true,
+    "rating": 4.8,
+    "description": "100% Pure Jain food prepared without onion, garlic, or root vegetables.",
+    "weeklyMenu": {
+      "monday": "Jain Paneer Butter Masala, Yellow Dal, 4 Phulkas, Rice, Salad",
+      "tuesday": "Jain Gatte Ki Sabzi, Moong Dal, 4 Phulkas, Jeera Rice, Curd",
+      "wednesday": "Jain Chole (No Onion Garlic), Tuver Dal, 4 Phulkas, Rice, Sweet",
+      "thursday": "Jain Mix Veg (Capsicum, Tomato, Corn), Dal Fry, 4 Phulkas, Rice",
+      "friday": "Jain Kadhi Pakoda, Steamed Rice, 4 Phulkas, Raw Banana Fry",
+      "saturday": "Jain Rajma Masala, Steamed Rice, 4 Phulkas, Cucumber Salad",
+      "sunday": "Special Jain Shahi Paneer, Dal Tadka, 4 Butter Roti, Pulao, Halwa"
+    }
+  }
+]
