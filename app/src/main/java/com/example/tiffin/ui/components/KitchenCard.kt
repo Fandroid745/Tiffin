@@ -24,10 +24,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.tiffin.R
 import com.example.tiffin.data.model.Kitchen
 
 @Composable
@@ -92,7 +94,7 @@ fun KitchenCard(
                 }
 
                 Text(
-                    text = "★ ${kitchen.rating}",
+                    text = stringResource(R.string.rating_format, kitchen.rating),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFFE65100)
@@ -119,14 +121,14 @@ fun KitchenCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "₹${kitchen.pricePerTiffin} / tiffin",
+                    text = stringResource(R.string.price_per_tiffin_format, kitchen.pricePerTiffin),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
                 )
 
                 Text(
-                    text = "View Menu →",
+                    text = stringResource(R.string.view_menu),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.secondary
@@ -159,7 +161,7 @@ fun VegNonVegBadge(
                 .background(dotColor)
         )
         Text(
-            text = if (isVeg) "VEG" else "NON-VEG",
+            text = stringResource(if (isVeg) R.string.veg else R.string.non_veg),
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Bold,
             color = borderColor,

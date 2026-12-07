@@ -31,10 +31,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.tiffin.R
 import com.example.tiffin.data.model.Kitchen
 import com.example.tiffin.data.model.WeeklyMenu
 import com.example.tiffin.ui.components.VegNonVegBadge
@@ -61,11 +64,11 @@ fun KitchenDetailScreen(
         modifier = modifier.fillMaxSize(),
         topBar = {
             TopAppBar(
-                title = { Text(text = kitchen?.name ?: "Kitchen Detail") },
+                title = { Text(text = kitchen?.name ?: stringResource(R.string.kitchen_detail_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Text(
-                            text = "←",
+                            text = stringResource(R.string.icon_back),
                             fontSize = 24.sp,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -86,7 +89,7 @@ fun KitchenDetailScreen(
                     .padding(innerPadding),
                 contentAlignment = Alignment.Center
             ) {
-                Text("Kitchen not found")
+                Text(stringResource(R.string.kitchen_not_found))
             }
             return@Scaffold
         }
@@ -144,14 +147,14 @@ fun KitchenDetailScreen(
                         }
 
                         Text(
-                            text = "★ ${kitchen.rating}",
+                            text = stringResource(R.string.rating_format, kitchen.rating),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFFE65100)
                         )
 
                         Text(
-                            text = "₹${kitchen.pricePerTiffin} / tiffin",
+                            text = stringResource(R.string.price_per_tiffin_format, kitchen.pricePerTiffin),
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
@@ -184,14 +187,14 @@ fun KitchenDetailScreen(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = "🌟 Unlock Full Weekly Menu",
+                            text = stringResource(R.string.unlock_menu_title),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Get 24-hour full menu trial access for just ₹1!",
+                            text = stringResource(R.string.unlock_menu_subtitle),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
                         )
@@ -204,7 +207,7 @@ fun KitchenDetailScreen(
                             )
                         ) {
                             Text(
-                                text = "Subscribe for ₹1",
+                                text = stringResource(R.string.subscribe_for_one_rupee),
                                 fontWeight = FontWeight.Bold
                             )
                         }
@@ -221,7 +224,7 @@ fun KitchenDetailScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "✓ Trial / Subscription Unlocked",
+                            text = stringResource(R.string.subscription_unlocked),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFF2E7D32)
@@ -234,7 +237,7 @@ fun KitchenDetailScreen(
 
             // Weekly Menu Section
             Text(
-                text = "📅 Weekly Menu",
+                text = stringResource(R.string.weekly_menu_title),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold
             )
@@ -256,15 +259,16 @@ private fun WeeklyMenuSection(
     isPaidUser: Boolean,
     onUnlockClick: () -> Unit
 ) {
-    val days = listOf(
-        "Monday" to menu.monday,
-        "Tuesday" to menu.tuesday,
-        "Wednesday" to menu.wednesday,
-        "Thursday" to menu.thursday,
-        "Friday" to menu.friday,
-        "Saturday" to menu.saturday,
-        "Sunday" to menu.sunday
+    val meals = listOf(
+        menu.monday,
+        menu.tuesday,
+        menu.wednesday,
+        menu.thursday,
+        menu.friday,
+        menu.saturday,
+        menu.sunday
     )
+    val days = stringArrayResource(R.array.week_days).zip(meals)
 
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -301,7 +305,7 @@ private fun WeeklyMenuSection(
                             if (!isDayUnlocked) {
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(
-                                    text = "(Preview Locked)",
+                                    text = stringResource(R.string.preview_locked),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.outline
                                 )
@@ -316,7 +320,7 @@ private fun WeeklyMenuSection(
                             )
                         } else {
                             Text(
-                                text = "🔒 Subscribe to unlock $dayName menu",
+                                text = stringResource(R.string.unlock_day_message, dayName),
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Medium,
                                 color = MaterialTheme.colorScheme.outline
@@ -327,7 +331,7 @@ private fun WeeklyMenuSection(
                     if (!isDayUnlocked) {
                         IconButton(onClick = onUnlockClick) {
                             Text(
-                                text = "🔒",
+                                text = stringResource(R.string.icon_lock),
                                 fontSize = 18.sp
                             )
                         }

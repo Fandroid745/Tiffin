@@ -14,7 +14,7 @@ sealed interface KitchenUiState {
     data object Loading : KitchenUiState
     data class Success(val kitchens: List<Kitchen>) : KitchenUiState
     data object Empty : KitchenUiState
-    data class Error(val message: String) : KitchenUiState
+    data class Error(val message: String?) : KitchenUiState
 }
 
 class KitchenViewModel(
@@ -41,7 +41,7 @@ class KitchenViewModel(
                     }
                 },
                 onFailure = { error ->
-                    _uiState.value = KitchenUiState.Error(error.localizedMessage ?: "Failed to load kitchens")
+                    _uiState.value = KitchenUiState.Error(error.localizedMessage)
                 }
             )
         }

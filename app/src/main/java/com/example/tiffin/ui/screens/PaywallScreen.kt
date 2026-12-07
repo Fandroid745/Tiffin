@@ -34,11 +34,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.tiffin.R
 import com.example.tiffin.data.local.DataStoreManager
 import com.example.tiffin.viewmodel.SubscriptionState
 import com.example.tiffin.viewmodel.SubscriptionViewModel
@@ -77,11 +79,11 @@ fun PaywallScreen(
         modifier = modifier.fillMaxSize(),
         topBar = {
             TopAppBar(
-                title = { Text(text = "Subscribe to Tiffin Premium") },
+                title = { Text(text = stringResource(R.string.paywall_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Text(
-                            text = "←",
+                            text = stringResource(R.string.icon_back),
                             fontSize = 24.sp,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -105,13 +107,13 @@ fun PaywallScreen(
         ) {
             // Header Banner
             Text(
-                text = "🍱",
+                text = stringResource(R.string.icon_tiffin),
                 fontSize = 54.sp
             )
             Spacer(modifier = Modifier.height(12.dp))
 
             Text(
-                text = "Unlock Premium Tiffin Access",
+                text = stringResource(R.string.paywall_headline),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center
@@ -120,7 +122,7 @@ fun PaywallScreen(
             Spacer(modifier = Modifier.height(6.dp))
 
             Text(
-                text = "Start your 24-hour trial today and enjoy full access to all 12 tiffin kitchen menus.",
+                text = stringResource(R.string.paywall_subheadline),
                 style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -141,14 +143,14 @@ fun PaywallScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "SPECIAL TRIAL OFFER",
+                        text = stringResource(R.string.trial_offer_label),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "₹1 for 24 hours",
+                        text = stringResource(R.string.trial_price_headline),
                         style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.ExtraBold,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -168,7 +170,7 @@ fun PaywallScreen(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
-                            text = "₹1 charged today. ₹249/month starting $targetDateString.",
+                            text = stringResource(R.string.pricing_disclosure, targetDateString),
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.SemiBold,
                             textAlign = TextAlign.Center,
@@ -187,15 +189,15 @@ fun PaywallScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
-                    text = "Subscription Benefits:",
+                    text = stringResource(R.string.benefits_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
 
-                BenefitItem(text = "Full 7-day weekly menu access for all 12 kitchens")
-                BenefitItem(text = "Detailed nutritional & ingredients breakdown")
-                BenefitItem(text = "Direct tiffin vendor contact & delivery tracking")
-                BenefitItem(text = "Cancel anytime before trial ends without extra charge")
+                BenefitItem(text = stringResource(R.string.benefit_full_menu))
+                BenefitItem(text = stringResource(R.string.benefit_nutrition))
+                BenefitItem(text = stringResource(R.string.benefit_vendor_contact))
+                BenefitItem(text = stringResource(R.string.benefit_cancel_anytime))
             }
 
             Spacer(modifier = Modifier.height(32.dp))
@@ -221,9 +223,9 @@ fun PaywallScreen(
                 ) {
                     Text(
                         text = if (isPurchasing) {
-                            "Processing payment…"
+                            stringResource(R.string.purchase_processing)
                         } else {
-                            "Start Trial – Pay ₹1 Now"
+                            stringResource(R.string.purchase_start_trial)
                         },
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold
@@ -236,7 +238,7 @@ fun PaywallScreen(
                     color = Color(0xFFE8F5E9)
                 ) {
                     Text(
-                        text = "✓ Subscription Active! Enjoy Premium Access.",
+                        text = stringResource(R.string.subscription_active_message),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF2E7D32),
@@ -249,7 +251,7 @@ fun PaywallScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = "Simulated payment environment. No real credit card charge occurs.",
+                text = stringResource(R.string.simulated_payment_note),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.outline,
                 textAlign = TextAlign.Center
@@ -265,7 +267,7 @@ private fun BenefitItem(text: String) {
         horizontalArrangement = Arrangement.Start
     ) {
         Text(
-            text = "✓",
+            text = stringResource(R.string.icon_check),
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary

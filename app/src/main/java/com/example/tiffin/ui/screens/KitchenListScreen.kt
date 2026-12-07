@@ -23,10 +23,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.tiffin.R
 import com.example.tiffin.data.model.Kitchen
 import com.example.tiffin.ui.components.KitchenCard
 import com.example.tiffin.viewmodel.KitchenUiState
@@ -53,7 +55,7 @@ fun KitchenListScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "🍱 Tiffin Kitchens",
+                        text = stringResource(R.string.kitchen_list_title),
                         fontWeight = FontWeight.Bold
                     )
                 },
@@ -83,7 +85,7 @@ fun KitchenListScreen(
                 }
                 is KitchenUiState.Error -> {
                     ErrorStateView(
-                        message = state.message,
+                        message = state.message ?: stringResource(R.string.error_state_message),
                         onRetry = { kitchenViewModel.loadKitchens() },
                         modifier = Modifier.align(Alignment.Center)
                     )
@@ -120,19 +122,19 @@ private fun EmptyStateView(
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = "🍱 No Kitchens Found",
+            text = stringResource(R.string.empty_state_title),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "We couldn't find any available tiffin kitchens at the moment.",
+            text = stringResource(R.string.empty_state_message),
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center
         )
         Spacer(modifier = Modifier.height(16.dp))
         Button(onClick = onRetry) {
-            Text(text = "Retry")
+            Text(text = stringResource(R.string.action_retry))
         }
     }
 }
@@ -149,7 +151,7 @@ private fun ErrorStateView(
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = "⚠️ Oops! Something went wrong",
+            text = stringResource(R.string.error_state_title),
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.error
@@ -163,7 +165,7 @@ private fun ErrorStateView(
         )
         Spacer(modifier = Modifier.height(16.dp))
         Button(onClick = onRetry) {
-            Text(text = "Try Again")
+            Text(text = stringResource(R.string.action_try_again))
         }
     }
 }

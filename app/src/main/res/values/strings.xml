@@ -1,3 +1,62 @@
 <resources>
     <string name="app_name">Tiffin</string>
+
+    <!-- Kitchen list -->
+    <string name="kitchen_list_title">🍱 Tiffin Kitchens</string>
+    <string name="empty_state_title">🍱 No Kitchens Found</string>
+    <string name="empty_state_message">We couldn\'t find any available tiffin kitchens at the moment.</string>
+    <string name="error_state_title">⚠️ Oops! Something went wrong</string>
+    <string name="error_state_message">Failed to load kitchens</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_try_again">Try Again</string>
+
+    <!-- Kitchen card -->
+    <string name="rating_format">★ %1$s</string>
+    <string name="price_per_tiffin_format">₹%1$d / tiffin</string>
+    <string name="view_menu">View Menu →</string>
+    <string name="veg">VEG</string>
+    <string name="non_veg">NON-VEG</string>
+
+    <!-- Kitchen detail -->
+    <string name="kitchen_detail_title">Kitchen Detail</string>
+    <string name="kitchen_not_found">Kitchen not found</string>
+    <string name="unlock_menu_title">🌟 Unlock Full Weekly Menu</string>
+    <string name="unlock_menu_subtitle">Get 24-hour full menu trial access for just ₹1!</string>
+    <string name="subscribe_for_one_rupee">Subscribe for ₹1</string>
+    <string name="subscription_unlocked">✓ Trial / Subscription Unlocked</string>
+    <string name="weekly_menu_title">📅 Weekly Menu</string>
+    <string name="preview_locked">(Preview Locked)</string>
+    <string name="unlock_day_message">🔒 Subscribe to unlock %1$s menu</string>
+    <string-array name="week_days">
+        <item>Monday</item>
+        <item>Tuesday</item>
+        <item>Wednesday</item>
+        <item>Thursday</item>
+        <item>Friday</item>
+        <item>Saturday</item>
+        <item>Sunday</item>
+    </string-array>
+
+    <!-- Paywall -->
+    <string name="paywall_title">Subscribe to Tiffin Premium</string>
+    <string name="paywall_headline">Unlock Premium Tiffin Access</string>
+    <string name="paywall_subheadline">Start your 24-hour trial today and enjoy full access to all 12 tiffin kitchen menus.</string>
+    <string name="trial_offer_label">SPECIAL TRIAL OFFER</string>
+    <string name="trial_price_headline">₹1 for 24 hours</string>
+    <string name="pricing_disclosure">₹1 charged today. ₹249/month starting %1$s.</string>
+    <string name="benefits_title">Subscription Benefits:</string>
+    <string name="benefit_full_menu">Full 7-day weekly menu access for all 12 kitchens</string>
+    <string name="benefit_nutrition">Detailed nutritional &amp; ingredients breakdown</string>
+    <string name="benefit_vendor_contact">Direct tiffin vendor contact &amp; delivery tracking</string>
+    <string name="benefit_cancel_anytime">Cancel anytime before trial ends without extra charge</string>
+    <string name="purchase_processing">Processing payment…</string>
+    <string name="purchase_start_trial">Start Trial – Pay ₹1 Now</string>
+    <string name="subscription_active_message">✓ Subscription Active! Enjoy Premium Access.</string>
+    <string name="simulated_payment_note">Simulated payment environment. No real credit card charge occurs.</string>
+
+    <!-- Decorative glyphs -->
+    <string name="icon_back" translatable="false">←</string>
+    <string name="icon_tiffin" translatable="false">🍱</string>
+    <string name="icon_lock" translatable="false">🔒</string>
+    <string name="icon_check" translatable="false">✓</string>
 </resources>
