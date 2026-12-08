@@ -14,7 +14,7 @@ Preferences DataStore, and Kotlinx Serialization.
   malformed. I did not add a debug switch to fake failures.
 - **Subscription lifecycle.** There is no renew, cancel, refund, or expiry reminder. The
   stored activation timestamp is enough to model the trial-to-paid transition.
-- **Search, filters, photos, and maps.** Cut so the three-screen flow could be finished
+- **Search, filters, and maps.** Cut so the three-screen flow could be finished
   and verified rather than half-built.
 - **UI automation.** Unit tests cover subscription transitions and JSON parsing. The
   three-launch, purchase, rotation, force-stop, empty, and error flows were verified
@@ -23,9 +23,12 @@ Preferences DataStore, and Kotlinx Serialization.
 ## Features
 
 - **Kitchen catalog** — 12 Indian tiffin kitchens bundled in `app/src/main/assets/kitchens.json`.
-- **Kitchen list** — Material 3 cards with cuisine, veg/non-veg badge, rating, and price.
-  Includes loading, empty, and error states with retry.
-- **Kitchen detail** — full kitchen information plus a gated weekly menu.
+- **Kitchen list** — Material 3 cards with a bundled kitchen photo, cuisine,
+  veg/non-veg badge, rating, and price. Includes loading, empty, and error states with retry.
+- **Kitchen detail** — a larger kitchen photo, full kitchen information, and a gated
+  weekly menu.
+- **Kitchen photos** — one phone-sized WebP per kitchen, stored in `drawable-nodpi` and
+  mapped by stable catalog id so the list and detail screens show the same image.
 - **Paywall** — explicit pricing disclosure, benefits, and a simulated ₹1 purchase.
 - **Launch-aware paywall** — free users are routed to the paywall on their third app launch.
 - **Analytics** — `kitchen_list_viewed`, `kitchen_selected`, `paywall_viewed`, and
@@ -73,7 +76,7 @@ app/src/main/java/com/example/tiffin/
 │   ├── model/                   # @Serializable Kitchen and WeeklyMenu models
 │   └── repository/              # Asset-backed kitchen repository
 ├── ui/
-│   ├── components/              # Kitchen card and veg/non-veg badge
+│   ├── components/              # Kitchen card, photo mapping, veg/non-veg badge
 │   ├── navigation/              # NavHost and routes
 │   ├── screens/                 # List, detail, and paywall screens
 │   └── theme/                   # Material 3 theme
@@ -87,11 +90,12 @@ trial expiry is reflected without restarting the app.
 ## Build and test
 
 ```bash
-./gradlew :app:assembleDebug
-./gradlew :app:testDebugUnitTest
+./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
+./gradlew :app:assembleRelease
 ```
 
-The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`; the unsigned
+release APK is written to `app/build/outputs/apk/release/app-release-unsigned.apk`.
 
 ## DataStore keys
 
