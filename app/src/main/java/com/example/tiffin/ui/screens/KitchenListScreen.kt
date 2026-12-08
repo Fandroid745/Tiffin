@@ -175,7 +175,7 @@ private fun EmptyStateView(
 }
 
 @Composable
-private fun ErrorStateView(
+internal fun ErrorStateView(
     message: String,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier

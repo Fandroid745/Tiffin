@@ -54,11 +54,14 @@ import com.example.tiffin.ui.components.VegNonVegBadge
 import com.example.tiffin.ui.components.imageRes
 import com.example.tiffin.ui.theme.RatingGold
 import com.example.tiffin.viewmodel.SubscriptionViewModel
-
+import androidx.compose.material3.CircularProgressIndicator
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun KitchenDetailScreen(
     kitchen: Kitchen?,
+    isLoading: Boolean,
+    hasError: Boolean,
+    onRetry: () -> Unit,
     subscriptionViewModel: SubscriptionViewModel,
     onBackClick: () -> Unit,
     onSubscribeClick: () -> Unit,
@@ -99,13 +102,42 @@ fun KitchenDetailScreen(
         }
     ) { innerPadding ->
         if (kitchen == null) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(stringResource(R.string.kitchen_not_found))
+            when {
+                isLoading -> {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(innerPadding),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        CircularProgressIndicator()
+                    }
+                }
+
+                hasError -> {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(innerPadding)
+                    ) {
+                        ErrorStateView(
+                            message = stringResource(R.string.error_state_message),
+                            onRetry = onRetry,
+                            modifier = Modifier.align(Alignment.Center)
+                        )
+                    }
+                }
+
+                else -> {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(innerPadding),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(stringResource(R.string.kitchen_not_found))
+                    }
+                }
             }
             return@Scaffold
         }

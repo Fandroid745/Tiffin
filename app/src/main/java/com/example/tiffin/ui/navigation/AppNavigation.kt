@@ -81,6 +81,9 @@ fun AppNavigation(
 
             KitchenDetailScreen(
                 kitchen = currentKitchen,
+                isLoading = kitchenUiState is KitchenUiState.Loading,
+                hasError = kitchenUiState is KitchenUiState.Error,
+                onRetry = { kitchenViewModel.loadKitchens() },
                 subscriptionViewModel = subscriptionViewModel,
                 onBackClick = { navController.popBackStack() },
                 onSubscribeClick = { navController.navigate(AppDestinations.PAYWALL) }
