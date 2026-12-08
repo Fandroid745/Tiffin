@@ -14,8 +14,7 @@ Preferences DataStore, and Kotlinx Serialization.
   malformed. I did not add a debug switch to fake failures.
 - **Subscription lifecycle.** There is no renew, cancel, refund, or expiry reminder. The
   stored activation timestamp is enough to model the trial-to-paid transition.
-- **Search, filters, and maps.** Cut so the three-screen flow could be finished
-  and verified rather than half-built.
+- **Near you, search, filters, and maps.** No location or distance. The list shows all 12 kitchens. Cut so the three-screen flow could be finished and verified rather than half-built.
 - **UI automation.** Unit tests cover subscription transitions and JSON parsing. The
   three-launch, purchase, rotation, force-stop, empty, and error flows were verified
   manually on a physical device; there is no instrumentation test suite for them.
